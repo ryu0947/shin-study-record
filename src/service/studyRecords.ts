@@ -12,7 +12,7 @@ export const getRecords = async () => {
 };
 
 // 学習記録の登録
-export const addRecords = async (contents, time) => {
+export const addRecords = async (contents: string, time: number) => {
   const { error } = await supabase
     .from("study-record")
     .insert({ time, contents });
@@ -25,7 +25,7 @@ export const addRecords = async (contents, time) => {
 };
 
 // 学習記録の削除
-export const deleteRecords = async (id) => {
+export const deleteRecords = async (id: string) => {
   await supabase.from("study-record").delete().match({ id });
   return await getRecords();
 };

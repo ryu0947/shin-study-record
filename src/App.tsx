@@ -1,28 +1,29 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ChangeEvent } from "react";
 import { StudyRecords } from "./components/StudyRecords";
 import { AddButton } from "./components/AddButton";
 import { DisplayRecords } from "./components/DisplayRecords";
 import { InputContents } from "./components/InputContents";
 import { InputTime } from "./components/InputTime";
 import { getRecords, addRecords, deleteRecords } from "./service/studyRecords";
+import type { Record } from "./domain/record";
 
 const App = () => {
-  const [records, setRecords] = useState([]);
+  const [records, setRecords] = useState<Record[]>([]);
   const [loading, setLoading] = useState(true);
   const [contents, setContents] = useState("");
   const [time, setTime] = useState(0);
   const [fetchErrorMessage, setFetchErrorMessage] = useState("");
   const [hasInputError, setHasInputError] = useState(false);
 
-  const handleContentsChange = (e) => {
+  const handleContentsChange = (e: ChangeEvent<HTMLInputElement>) => {
     setContents(e.target.value);
   };
 
-  const handleTimeChange = (e) => {
+  const handleTimeChange = (e: ChangeEvent<HTMLInputElement>) => {
     setTime(Number(e.target.value));
   };
 
-  const handleAddRecord = async (contents, time) => {
+  const handleAddRecord = async (contents: string, time: number) => {
     if (contents === "" || time === 0) {
       setHasInputError(true);
       return;
@@ -65,7 +66,7 @@ const App = () => {
     fetchTodos();
   }, []);
 
-  const handleDeleteTodo = async (id) => {
+  const handleDeleteTodo = async (id: string) => {
     try {
       const data = await deleteRecords(id);
       setRecords(data);
@@ -83,12 +84,7 @@ const App = () => {
       <InputContents contents={contents} onChange={handleContentsChange} />
       <InputTime time={time} onChange={handleTimeChange} />
       <DisplayRecords contents={contents} time={time} />
-      <AddButton
-        contents={contents}
-        time={time}
-        hasInputError={hasInputError}
-        onAdd={handleAddRecord}
-      />
+      <AddButton contents={contents} time={time} onAdd={handleAddRecord} />
       <StudyRecords
         loading={loading}
         fetchErrorMessage={fetchErrorMessage}

@@ -1,5 +1,15 @@
-import { Loading } from "../components/Loading";
+import { Loading } from "./Loading";
 import { DeleteButton } from "./DeleteButton";
+import type { Record } from "../domain/record";
+
+type Props = {
+  loading: boolean;
+  fetchErrorMessage: string;
+  hasInputError: boolean;
+  records: Record[];
+  totalTime: number;
+  onDelete: (id: string) => void;
+};
 
 export const StudyRecords = ({
   loading,
@@ -8,7 +18,7 @@ export const StudyRecords = ({
   records,
   totalTime,
   onDelete,
-}) => {
+}: Props) => {
   return (
     <>
       {loading && <Loading />}
@@ -17,8 +27,8 @@ export const StudyRecords = ({
       <ul>
         {records.map((record) => (
           <li key={record.id}>
-              {record.contents}：{record.time}時間
-              <DeleteButton id={record.id} onDelete={onDelete} />
+            {record.contents}：{record.time}時間
+            <DeleteButton id={record.id} onDelete={onDelete} />
           </li>
         ))}
       </ul>

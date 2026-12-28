@@ -1,4 +1,9 @@
-export const DeleteButton = ({ id, onDelete }) => {
+type Props = {
+  id: string;
+  onDelete: (id: string) => void;
+};
+
+export const DeleteButton = ({ id, onDelete }: Props) => {
   return (
     <button
       type="button"
